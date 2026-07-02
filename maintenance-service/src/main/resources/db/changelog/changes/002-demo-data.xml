@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="002-demo-data" author="system" context="demo">
+        <insert tableName="service_request">
+            <column name="id" valueNumeric="1"/>
+            <column name="equipment_id" valueNumeric="1"/>
+            <column name="equipment_name" value="HP LaserJet M404"/>
+            <column name="equipment_inventory_number" value="INV-001"/>
+            <column name="equipment_type_id" valueNumeric="1"/>
+            <column name="equipment_type_name" value="Printer"/>
+            <column name="manufacturer" value="HP"/>
+            <column name="maintenance_interval_days" valueNumeric="180"/>
+            <column name="title" value="Paper jam"/>
+            <column name="description" value="Printer frequently jams when printing double-sided"/>
+            <column name="status" value="NEW"/>
+            <column name="priority" value="MEDIUM"/>
+            <column name="created_at" valueDate="2024-02-01T10:00:00"/>
+            <column name="updated_at" valueDate="2024-02-01T10:00:00"/>
+            <column name="deleted" valueBoolean="false"/>
+        </insert>
+        <insert tableName="service_request">
+            <column name="id" valueNumeric="2"/>
+            <column name="equipment_id" valueNumeric="2"/>
+            <column name="equipment_name" value="Dell PowerEdge R740"/>
+            <column name="equipment_inventory_number" value="INV-002"/>
+            <column name="equipment_type_id" valueNumeric="2"/>
+            <column name="equipment_type_name" value="Server"/>
+            <column name="manufacturer" value="Dell"/>
+            <column name="maintenance_interval_days" valueNumeric="90"/>
+            <column name="title" value="High CPU temperature"/>
+            <column name="description" value="CPU temperature exceeds safe threshold under load"/>
+            <column name="status" value="IN_PROGRESS"/>
+            <column name="priority" value="HIGH"/>
+            <column name="created_at" valueDate="2024-02-02T09:00:00"/>
+            <column name="updated_at" valueDate="2024-02-03T14:00:00"/>
+            <column name="deleted" valueBoolean="false"/>
+        </insert>
+        <insert tableName="service_request">
+            <column name="id" valueNumeric="3"/>
+            <column name="equipment_id" valueNumeric="3"/>
+            <column name="equipment_name" value="CNC Lathe XL-500"/>
+            <column name="equipment_inventory_number" value="INV-003"/>
+            <column name="equipment_type_id" valueNumeric="3"/>
+            <column name="equipment_type_name" value="Lathe"/>
+            <column name="manufacturer" value="Bosch"/>
+            <column name="maintenance_interval_days" valueNumeric="30"/>
+            <column name="title" value="Scheduled maintenance"/>
+            <column name="description" value="Routine lubrication and calibration"/>
+            <column name="status" value="DONE"/>
+            <column name="priority" value="LOW"/>
+            <column name="created_at" valueDate="2024-01-15T08:00:00"/>
+            <column name="updated_at" valueDate="2024-01-16T17:00:00"/>
+            <column name="completed_at" valueDate="2024-01-16T17:00:00"/>
+            <column name="deleted" valueBoolean="false"/>
+        </insert>
+
+        <sql>
+            SELECT setval('service_request_id_seq', COALESCE((SELECT MAX(id) FROM service_request), 0) + 1, false);
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,72 @@
+services:
+  equipment-db:
+    image: postgres:16
+    container_name: equipment-db
+    environment:
+      POSTGRES_DB: equipment_db
+      POSTGRES_USER: equipment
+      POSTGRES_PASSWORD: equipment
+    ports:
+      - "5433:5432"
+    volumes:
+      - equipment-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U equipment -d equipment_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  maintenance-db:
+    image: postgres:16
+    container_name: maintenance-db
+    environment:
+      POSTGRES_DB: maintenance_db
+      POSTGRES_USER: maintenance
+      POSTGRES_PASSWORD: maintenance
+    ports:
+      - "5434:5432"
+    volumes:
+      - maintenance-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U maintenance -d maintenance_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  equipment-service:
+    build: ./equipment-service
+    container_name: equipment-service
+    ports:
+      - "8081:8081"
+    environment:
+      SERVER_PORT: 8081
+      SPRING_DATASOURCE_URL: jdbc:postgresql://equipment-db:5432/equipment_db
+      SPRING_DATASOURCE_USERNAME: equipment
+      SPRING_DATASOURCE_PASSWORD: equipment
+      MAINTENANCE_SERVICE_URL: http://maintenance-service:8082
+      SPRING_LIQUIBASE_CONTEXTS: demo
+    depends_on:
+      equipment-db:
+        condition: service_healthy
+
+  maintenance-service:
+    build: ./maintenance-service
+    container_name: maintenance-service
+    ports:
+      - "8082:8082"
+    environment:
+      SERVER_PORT: 8082
+      SPRING_DATASOURCE_URL: jdbc:postgresql://maintenance-db:5432/maintenance_db
+      SPRING_DATASOURCE_USERNAME: maintenance
+      SPRING_DATASOURCE_PASSWORD: maintenance
+      EQUIPMENT_SERVICE_URL: http://equipment-service:8081
+      SPRING_LIQUIBASE_CONTEXTS: demo
+    depends_on:
+      maintenance-db:
+        condition: service_healthy
+      equipment-service:
+        condition: service_started
+
+volumes:
+  equipment-data:
+  maintenance-data:

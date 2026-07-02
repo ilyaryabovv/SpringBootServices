@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="003-demo-data" author="system" context="demo">
+        <insert tableName="equipment_type">
+            <column name="id" valueNumeric="1"/>
+            <column name="name" value="Printer"/>
+            <column name="description" value="Office printers"/>
+            <column name="manufacturer" value="HP"/>
+            <column name="maintenance_interval_days" valueNumeric="180"/>
+            <column name="created_at" valueDate="2024-01-01T00:00:00"/>
+            <column name="updated_at" valueDate="2024-01-01T00:00:00"/>
+            <column name="deleted" valueBoolean="false"/>
+        </insert>
+        <insert tableName="equipment_type">
+            <column name="id" valueNumeric="2"/>
+            <column name="name" value="Server"/>
+            <column name="description" value="Data center servers"/>
+            <column name="manufacturer" value="Dell"/>
+            <column name="maintenance_interval_days" valueNumeric="90"/>
+            <column name="created_at" valueDate="2024-01-01T00:00:00"/>
+            <column name="updated_at" valueDate="2024-01-01T00:00:00"/>
+            <column name="deleted" valueBoolean="false"/>
+        </insert>
+        <insert tableName="equipment_type">
+            <column name="id" valueNumeric="3"/>
+            <column name="name" value="Lathe"/>
+            <column name="description" value="Metalworking lathes"/>
+            <column name="manufacturer" value="Bosch"/>
+            <column name="maintenance_interval_days" valueNumeric="30"/>
+            <column name="created_at" valueDate="2024-01-01T00:00:00"/>
+            <column name="updated_at" valueDate="2024-01-01T00:00:00"/>
+            <column name="deleted" valueBoolean="false"/>
+        </insert>
+
+        <insert tableName="equipment">
+            <column name="id" valueNumeric="1"/>
+            <column name="equipment_type_id" valueNumeric="1"/>
+            <column name="name" value="HP LaserJet M404"/>
+            <column name="inventory_number" value="INV-001"/>
+            <column name="location" value="Office 101"/>
+            <column name="status" value="AVAILABLE"/>
+            <column name="created_at" valueDate="2024-01-02T00:00:00"/>
+            <column name="deleted" valueBoolean="false"/>
+        </insert>
+        <insert tableName="equipment">
+            <column name="id" valueNumeric="2"/>
+            <column name="equipment_type_id" valueNumeric="2"/>
+            <column name="name" value="Dell PowerEdge R740"/>
+            <column name="inventory_number" value="INV-002"/>
+            <column name="location" value="Server Room A"/>
+            <column name="status" value="UNDER_MAINTENANCE"/>
+            <column name="created_at" valueDate="2024-01-02T00:00:00"/>
+            <column name="deleted" valueBoolean="false"/>
+        </insert>
+        <insert tableName="equipment">
+            <column name="id" valueNumeric="3"/>
+            <column name="equipment_type_id" valueNumeric="3"/>
+            <column name="name" value="CNC Lathe XL-500"/>
+            <column name="inventory_number" value="INV-003"/>
+            <column name="location" value="Workshop B"/>
+            <column name="status" value="AVAILABLE"/>
+            <column name="created_at" valueDate="2024-01-02T00:00:00"/>
+            <column name="deleted" valueBoolean="false"/>
+        </insert>
+
+        <sql>
+            SELECT setval('equipment_type_id_seq', COALESCE((SELECT MAX(id) FROM equipment_type), 0) + 1, false);
+            SELECT setval('equipment_id_seq', COALESCE((SELECT MAX(id) FROM equipment), 0) + 1, false);
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>
